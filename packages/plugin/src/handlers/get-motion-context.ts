@@ -162,7 +162,7 @@ const inventory = (root: MotionNode): GetMotionContextResult => {
     animatedNodes: nodes.length,
   };
   if (reasons.size > 0) coverage.reasons = [...reasons];
-  // ponytail: roots past what the output can list have no continuation of their own; add a
+  // Roots past what the output can list have no continuation of their own; add a
   // { parentId, fromIndex } one if a real file ever reports pendingOmitted.
   const pending = stack.toReversed().map(n => n.id);
   let room = NODE_TOKEN_BUDGET - spent + PENDING_TOKEN_RESERVE;
@@ -202,8 +202,8 @@ export const createGetMotionContextHandler =
     }
     const root = await figmaCtx.getNodeByIdAsync(nodeId);
     if (root === null) {
-      // ponytail: with the flag on (Dev Mode) a hidden instance sublayer cannot be looked up, even one
-      // an earlier call listed as pending; lifting the flag across this await would leak it into
+      // With the flag on (Dev Mode), a hidden instance sublayer cannot be looked up, even one an
+      // earlier call listed as pending. Lifting the flag across this await would leak it into
       // concurrent handlers. A per-call refcount could make that safe if Dev Mode ever needs it.
       throw new Error(
         `get_motion_context: node "${nodeId}" not found in this file. Check the id (a pasted Figma ` +
